@@ -1,0 +1,27 @@
+name: Check external links
+
+# Weekly, so dead outside links surface without blocking deploys.
+# 403/429 are ignored because sites like ResearchGate and APS reject automated requests.
+on:
+  schedule:
+    - cron: "17 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Build site
+        run: bundle exec jekyll build
+
+      - name: Check all links
+        run: bundle exec htmlproofer _site --swap-urls '^https\://addihowe\.com:' --ignore-status-codes 403,429

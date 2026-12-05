@@ -13,20 +13,21 @@ bundle install
 bundle exec jekyll serve   # or: rake preview
 ```
 
-Then open <http://localhost:4000>.
+Then open <http://localhost:4000>. To build exactly as CI does and check for broken internal
+links and images:
+
+```sh
+rake test
+```
 
 ## Deploying
 
-The site is served from `deploy-branch`, not `main`, because GitHub Pages' built-in Jekyll
-does not support jekyll-scholar. To publish, commit your changes on `main` and run:
+Push to `main`. The [Build and deploy](.github/workflows/deploy.yml) workflow builds the site
+in production mode (which enables analytics), runs the link check, and deploys to GitHub
+Pages. Pushes to other branches are built and checked but not deployed.
 
-```sh
-rake publish
-```
-
-This builds the site in production mode (enabling analytics), copies `_site/` onto
-`deploy-branch`, commits, pushes, and returns to `main`. It refuses to run with a dirty
-working tree.
+A separate [weekly workflow](.github/workflows/external-links.yml) checks external links and
+fails (triggering a GitHub email) if any have gone dead.
 
 ## Where things live
 
