@@ -90,7 +90,12 @@ scholar:
 exclude:
   - Gemfile
   - Gemfile.lock
-  - update_boostrap.sh
+  - update_bootstrap.sh
   - switch_theme.sh
   - tags
   - Rakefile
+  - README.md
+  - LICENSE
+  - docs
+  - cv/ref.bib
+  - cv/biblatex.cfg

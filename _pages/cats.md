@@ -18,13 +18,12 @@ permalink: /cats/
 </style>
 
 <div class="row">
-{% for image in site.static_files %}
-  {% if image.path contains 'images/cats' %}
+{% assign cats = site.static_files | where_exp: "f", "f.path contains 'images/cats'" %}
+{% for image in cats %}
   <div class="col-md-4 d-flex align-items-center justify-content-center margin">
   	<a href="{{ site.baseurl }}{{ image.path }}">
-  	  <img src="{{ site.baseurl }}{{ image.path }}" alt="image" class="img-fluid">
+  	  <img src="{{ site.baseurl }}{{ image.path }}" alt="Cat photo {{ forloop.index }} of {{ cats.size }}" class="img-fluid" loading="lazy">
   	</a>
   </div>
-  {% endif %}
 {% endfor %}
 </div>

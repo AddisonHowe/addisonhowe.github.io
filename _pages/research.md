@@ -20,7 +20,6 @@ img{
   background: white;
   border-radius: 20px;
   height: auto;
-  <!-- border: 1px solid black; -->
 }
 iframe {
   margin:0;

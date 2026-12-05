@@ -3,6 +3,7 @@ title: "Software"
 layout: gridlay
 sitemap: false
 permalink: /software/
+published: false
 ---
 
 <style>
@@ -13,9 +14,6 @@ iframe {
   width: 175px;
   display: inline;
   vertical-align:middle;
-  <!-- margin-bottom:5px; -->
-  <!-- margin-left:5px; -->
-  <!-- border: 1px solid red; -->
 }
 .col-md-3 {
   margin:0;
@@ -30,7 +28,6 @@ iframe {
   float: none;
   background:white;
   border-radius:20px;
-  <!-- border: 1px solid black; -->
 }
 </style>
 

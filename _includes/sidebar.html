@@ -4,20 +4,20 @@
 
 <div>
 <div class="jumbotron">
-  <center>
-  <a href="{{site.url}}{{site.baseurl}}/about"><img src="{{site.url}}{{site.baseurl}}/images/{{me.photo}}" width="60%" style="block:inline; margin-left:auto; margin-right:auto; margin-bottom:5px;"/></a>
+  <div class="text-center">
+  <a href="{{site.url}}{{site.baseurl}}/about/"><img src="{{site.url}}{{site.baseurl}}/images/{{me.photo}}" alt="Photo of {{ me.name }}" width="60%" style="margin-bottom:5px;"/></a>
   <h4>{{ me.name }}</h4>
   <div style="margin-bottom:5px">
-    {% if me.github %} <a href="{{ me.github }}" target="_blank"><i class="fab fa-github-square fa-3x"></i></a> {% endif %}
-    {% if me.scholar %} <a href="{{ me.scholar }}" target="_blank"><i class="ai ai-google-scholar-square ai-3x"></i></a> {% endif %}
-    {% if me.researchgate %} <a href="{{ me.researchgate }}" target="_blank"><i class="ai ai-researchgate-square ai-3x"></i></a> {% endif %}
-    {% if me.cv %} <a href="{{ site.url }}{{ site.baseurl }}/{{ me.cv }}" target="_blank"><i class="ai ai-cv-square ai-3x"></i></a> {% endif %}
-    {% if me.email %}<a href="mailto:{{ me.email }}" target="_blank"><i class="fa fa-envelope-square fa-3x"></i></a> {% endif %}
+    {% if me.github %} <a href="{{ me.github }}" target="_blank" aria-label="GitHub"><i class="fab fa-github-square fa-3x" aria-hidden="true"></i></a> {% endif %}
+    {% if me.scholar %} <a href="{{ me.scholar }}" target="_blank" aria-label="Google Scholar"><i class="ai ai-google-scholar-square ai-3x" aria-hidden="true"></i></a> {% endif %}
+    {% if me.researchgate %} <a href="{{ me.researchgate }}" target="_blank" aria-label="ResearchGate"><i class="ai ai-researchgate-square ai-3x" aria-hidden="true"></i></a> {% endif %}
+    {% if me.cv %} <a href="{{ site.url }}{{ site.baseurl }}/{{ me.cv }}" target="_blank" aria-label="CV (PDF)"><i class="ai ai-cv-square ai-3x" aria-hidden="true"></i></a> {% endif %}
+    {% if me.email %}<a href="mailto:{{ me.email }}" aria-label="Email"><i class="fas fa-envelope-square fa-3x" aria-hidden="true"></i></a> {% endif %}
   </div>
-  </center>
+  </div>
 
   <ul style="overflow: hidden">
-  {% for edu in site.data.education limit:{{ maxedu }} %}
+  {% for edu in site.data.education limit: maxedu %}
     <li> ({{ edu.date | replace: "-","&#8211;"}}) {{ edu.title }}<br>{{ edu.location }}</li>
   {% endfor %}
   </ul>
@@ -25,25 +25,27 @@
 </div>
 </div>
 
+{% if me.chess %}
 <div class="jumbotron">
   <h4>Miscellaneous</h4>
-  <center>
+  <div class="text-center">
   <div style="margin-bottom:5px">
-  {% if me.chess %}
-    <a href="{{ me.chess }}" target="_blank"><i class="fas fa-chess-pawn fa-3x"></i></a> 
-  {% endif %} <br>
+    <a href="{{ me.chess }}" target="_blank" aria-label="chess.com profile"><i class="fas fa-chess-pawn fa-3x" aria-hidden="true"></i></a>
+    <br>
   Find me on chess.com
   </div>
-  </center>
+  </div>
 </div>
+{% endif %}
 
+{% if site.data.news.size > 0 %}
 <div class="jumbotron">
   <h4>News</h4>
-  {% for article in site.data.news limit:{{ maxnews }} %}
+  {% for article in site.data.news limit: maxnews %}
     <b>{{ article.date }}</b>
     <p>{{ article.headline }}</p>
   {% endfor %}
   <h5><a href="{{ site.url }}{{ site.baseurl }}/allnews.html">... see all News</a></h5>
 </div>
-
+{% endif %}
 
