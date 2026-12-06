@@ -4,11 +4,11 @@
 
 :root,
 [data-bs-theme="light"] {
-  --site-accent: #0a7a5a;
-  --site-accent-rgb: 10, 122, 90;
-  --site-accent-hover: #075c44;
+  --site-accent: #0868c8;
+  --site-accent-rgb: 8, 104, 200;
+  --site-accent-hover: #054f9c;
   --site-accent-contrast: #ffffff;
-  --site-accent-soft: rgba(10, 122, 90, 0.1);
+  --site-accent-soft: rgba(8, 104, 200, 0.1);
   --site-card-bg: #ffffff;
   --site-icon-bg: #f4f5f2;
   --site-navbar-bg: rgba(250, 250, 248, 0.85);
@@ -23,11 +23,11 @@
 }
 
 [data-bs-theme="dark"] {
-  --site-accent: #2fca9b;
-  --site-accent-rgb: 47, 202, 155;
-  --site-accent-hover: #5fdcb5;
-  --site-accent-contrast: #08241b;
-  --site-accent-soft: rgba(47, 202, 155, 0.12);
+  --site-accent: #4da6ff;
+  --site-accent-rgb: 77, 166, 255;
+  --site-accent-hover: #8cc4ff;
+  --site-accent-contrast: #061a33;
+  --site-accent-soft: rgba(77, 166, 255, 0.12);
   --site-card-bg: #1b1e22;
   --site-icon-bg: #22262b;
   --site-navbar-bg: rgba(20, 22, 25, 0.85);
