@@ -1,0 +1,22 @@
+name = "addihowe-contact"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+workers_dev = false
+
+# Runs on the site's own domain, so the form posts same-origin to /api/contact.
+routes = [
+  { pattern = "addihowe.com/api/contact*", zone_name = "addihowe.com" },
+]
+
+# Secrets (set by the GitHub workflow, never committed):
+#   TURNSTILE_SECRET_KEY, DESTINATION_ADDRESS
+[vars]
+ALLOWED_ORIGIN = "https://addihowe.com"
+SITE_URL = "https://addihowe.com"
+FROM_ADDRESS = "contact-form@addihowe.com"
+
+[[send_email]]
+name = "EMAIL"
+
+[observability]
+enabled = true

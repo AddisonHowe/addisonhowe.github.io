@@ -12,7 +12,8 @@
     {% if me.scholar %} <a href="{{ me.scholar }}" target="_blank" aria-label="Google Scholar"><i class="ai ai-google-scholar-square ai-3x" aria-hidden="true"></i></a> {% endif %}
     {% if me.researchgate %} <a href="{{ me.researchgate }}" target="_blank" aria-label="ResearchGate"><i class="ai ai-researchgate-square ai-3x" aria-hidden="true"></i></a> {% endif %}
     {% if me.cv %} <a href="{{ site.url }}{{ site.baseurl }}/{{ me.cv }}" target="_blank" aria-label="CV (PDF)"><i class="ai ai-cv-square ai-3x" aria-hidden="true"></i></a> {% endif %}
-    {% if me.email %}<a href="mailto:{{ me.email }}" aria-label="Email"><i class="fas fa-envelope-square fa-3x" aria-hidden="true"></i></a> {% endif %}
+    {% assign contact_key = site.contact.turnstile_site_key | default: "" %}
+    {% if contact_key != "" %}<a href="{{ site.url }}{{ site.baseurl }}/contact/" aria-label="Contact me"><i class="fas fa-envelope-square fa-3x" aria-hidden="true"></i></a> {% endif %}
   </div>
   </div>
 

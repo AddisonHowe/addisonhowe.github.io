@@ -12,7 +12,9 @@
           <li class="nav-item">
               <a class="nav-link" href="{{ site.url }}{{ site.baseurl }}/">Home</a>
           </li>
+          {% assign contact_key = site.contact.turnstile_site_key | default: "" %}
           {% for nav in site.nav_pages %}
+           {% if nav.name == "contact" and contact_key == "" %}{% continue %}{% endif %}
            <li class="nav-item">
             <a class="nav-link" href="{{ site.url }}{{ site.baseurl }}/{{ nav.name }}/">{{ nav.name | capitalize }}</a>
            </li>

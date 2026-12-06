@@ -11,7 +11,11 @@
 
 			<div class="col-sm-6">
 			    <h5>Contact</h5>
-	        <p>{{ site.data.footer.contact }}</p>
+	        {% assign contact_key = site.contact.turnstile_site_key | default: "" %}
+	        <p>
+	          {% if contact_key != "" %}<a href="{{ site.baseurl }}/contact/"><i class="fas fa-envelope fa-1x" aria-hidden="true"></i> Send me a message</a><br/>{% endif %}
+	          {{ site.data.footer.contact }}
+	        </p>
 			</div>
 
 	  </div>

@@ -28,11 +28,18 @@ url: "https://addihowe.com" # the base hostname & protocol for your site, e.g. h
 # Google analytics ID
 google_analytics_4: G-G5S8V4DLC1
 
+# Contact form (see workers/contact/README.md). The form and every link to it
+# stay hidden until turnstile_site_key is set.
+contact:
+  endpoint: /api/contact
+  turnstile_site_key: ""
+
 # Pages shown in navbar
 nav_pages:
   - name: about
   - name: research
   - name: teaching
+  - name: contact
 
 include:
   - .htaccess
@@ -97,5 +104,6 @@ exclude:
   - README.md
   - LICENSE
   - docs
+  - workers
   - cv/ref.bib
   - cv/biblatex.cfg

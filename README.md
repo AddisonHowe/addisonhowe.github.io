@@ -29,6 +29,12 @@ Pages. Pushes to other branches are built and checked but not deployed.
 A separate [weekly workflow](.github/workflows/external-links.yml) checks external links and
 fails (triggering a GitHub email) if any have gone dead.
 
+## Contact form
+
+The site lists no email address. `/contact/` posts to a small Cloudflare Worker in
+[`workers/contact/`](workers/contact/README.md), which emails the message to a private
+address. Its README has the one-time Cloudflare setup.
+
 ## Where things live
 
 | Path | Contents |
@@ -38,7 +44,8 @@ fails (triggering a GitHub email) if any have gone dead.
 | `_data/footer.yml` | Footer text |
 | `_pages/` | One Markdown file per page |
 | `_includes/` | Shared HTML: `head`, `header` (navbar), `sidebar`, `footer`, `analytics` |
-| `_config.yml` | Site settings, navbar pages (`nav_pages`), jekyll-scholar config |
+| `_config.yml` | Site settings, navbar pages (`nav_pages`), contact form settings, jekyll-scholar config |
+| `workers/contact/` | Contact form backend (Cloudflare Worker) |
 | `cv/cv.pdf` | CV linked from the sidebar |
 | `images/` | Profile photo and the cats gallery |
 

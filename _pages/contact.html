@@ -1,0 +1,86 @@
+---
+title: "Contact"
+layout: textlay
+sitemap: false
+permalink: /contact/
+---
+
+{% assign contact_key = site.contact.turnstile_site_key | default: "" %}
+
+<h2>Contact</h2>
+
+{% if contact_key != "" %}
+<div class="jumbotron" style="max-width: 640px">
+<p>Send me a message using the form below.</p>
+
+<form id="contact-form" action="{{ site.contact.endpoint }}" method="post">
+  <div class="form-group">
+    <label for="contact-name">Name</label>
+    <input type="text" class="form-control" id="contact-name" name="name" maxlength="100" autocomplete="name" required>
+  </div>
+  <div class="form-group">
+    <label for="contact-email">Email</label>
+    <input type="email" class="form-control" id="contact-email" name="email" maxlength="254" autocomplete="email" required>
+  </div>
+  <div class="form-group">
+    <label for="contact-message">Message</label>
+    <textarea class="form-control" id="contact-message" name="message" rows="6" maxlength="5000" required></textarea>
+  </div>
+  <div class="d-none" aria-hidden="true">
+    <label for="contact-website">Leave this field empty</label>
+    <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+  </div>
+  <div class="cf-turnstile mb-3" data-sitekey="{{ contact_key }}" data-theme="dark"></div>
+  <button type="submit" class="btn btn-primary">Send message</button>
+  <div id="contact-status" role="status" aria-live="polite"></div>
+</form>
+</div>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+(function () {
+  var form = document.getElementById("contact-form");
+  var status = document.getElementById("contact-status");
+  var button = form.querySelector('button[type="submit"]');
+  var SENT = "Thanks! Your message has been sent.";
+  var FAILED = "Sorry, your message could not be sent. Please try again later.";
+
+  function show(kind, text) {
+    status.className = "alert alert-" + kind + " mt-3";
+    status.textContent = text;
+  }
+
+  var initial = new URLSearchParams(window.location.search).get("status");
+  if (initial === "sent") show("success", SENT);
+  if (initial === "error") show("danger", FAILED);
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    button.disabled = true;
+    show("info", "Sending…");
+    fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: { Accept: "application/json" }
+    })
+      .then(function (response) {
+        return response.json().catch(function () { return {}; }).then(function (data) {
+          if (response.ok && data.ok) {
+            form.reset();
+            show("success", data.message || SENT);
+          } else {
+            show("danger", data.message || FAILED);
+          }
+        });
+      })
+      .catch(function () { show("danger", FAILED); })
+      .then(function () {
+        button.disabled = false;
+        if (window.turnstile) window.turnstile.reset();
+      });
+  });
+})();
+</script>
+{% else %}
+<p>The contact form is not available yet.</p>
+{% endif %}

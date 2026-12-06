@@ -1,0 +1,59 @@
+name: Contact worker
+
+# Tests the contact-form Worker on every change; deploys it from main once the
+# Cloudflare secrets exist (see workers/contact/README.md). Run it manually from
+# the Actions tab after adding or rotating secrets.
+on:
+  push:
+    paths:
+      - "workers/contact/**"
+      - ".github/workflows/contact-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: workers/contact
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Run tests
+        run: npm test
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-24.04
+    env:
+      CLOUDFLARE_CONFIGURED: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - name: Skip until Cloudflare secrets are set
+        if: env.CLOUDFLARE_CONFIGURED != 'true'
+        run: echo "::notice::CLOUDFLARE_API_TOKEN is not set; skipping deploy."
+
+      - uses: actions/checkout@v7
+        if: env.CLOUDFLARE_CONFIGURED == 'true'
+
+      - name: Deploy to Cloudflare
+        if: env.CLOUDFLARE_CONFIGURED == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers/contact
+          wranglerVersion: "4"
+          secrets: |
+            TURNSTILE_SECRET_KEY
+            DESTINATION_ADDRESS
+        env:
+          TURNSTILE_SECRET_KEY: ${{ secrets.TURNSTILE_SECRET_KEY }}
+          DESTINATION_ADDRESS: ${{ secrets.CONTACT_DESTINATION_ADDRESS }}
