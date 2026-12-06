@@ -1,7 +1,7 @@
 ---
 title: "Contact"
+description: "Send Addison Howe a message."
 layout: textlay
-sitemap: false
 permalink: /contact/
 ---
 
@@ -31,7 +31,7 @@ permalink: /contact/
     <label class="form-label" for="contact-website">Leave this field empty</label>
     <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
   </div>
-  <div class="cf-turnstile mb-3" data-sitekey="{{ contact_key }}" data-theme="auto"></div>
+  <div id="turnstile-widget" class="mb-3"></div>
   <button type="submit" class="btn btn-primary">Send message</button>
   <div id="contact-status" role="status" aria-live="polite"></div>
 </form>
@@ -39,12 +39,27 @@ permalink: /contact/
 </div>
 
 <script>
-  // Match the Turnstile widget to the site theme (it renders once, when the script loads).
-  document.querySelector(".cf-turnstile").setAttribute(
-    "data-theme", document.documentElement.getAttribute("data-bs-theme") === "dark" ? "dark" : "light"
-  );
+  // Turnstile is rendered explicitly so it can be re-rendered in the new colors when the
+  // visitor toggles light/dark mode (theme.js fires a "themechange" event).
+  var turnstileWidget = null;
+  var turnstileTheme = null;
+
+  function renderTurnstile() {
+    if (!window.turnstile) return;
+    var theme = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "dark" : "light";
+    if (turnstileWidget !== null && theme === turnstileTheme) return;
+    if (turnstileWidget !== null) window.turnstile.remove(turnstileWidget);
+    turnstileTheme = theme;
+    turnstileWidget = window.turnstile.render("#turnstile-widget", {
+      sitekey: "{{ contact_key }}",
+      theme: theme
+    });
+  }
+
+  window.onTurnstileLoad = renderTurnstile;
+  document.addEventListener("themechange", renderTurnstile);
 </script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer></script>
 <script>
 (function () {
   var form = document.getElementById("contact-form");
@@ -84,7 +99,7 @@ permalink: /contact/
       .catch(function () { show("danger", FAILED); })
       .then(function () {
         button.disabled = false;
-        if (window.turnstile) window.turnstile.reset();
+        if (window.turnstile && turnstileWidget !== null) window.turnstile.reset(turnstileWidget);
       });
   });
 })();

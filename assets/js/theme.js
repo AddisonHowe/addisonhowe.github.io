@@ -16,6 +16,7 @@
 
   function apply(theme) {
     root.setAttribute("data-bs-theme", theme);
+    document.dispatchEvent(new CustomEvent("themechange", { detail: { theme: theme } }));
     if (!button) return;
     var dark = theme === "dark";
     var label = dark ? "Switch to light mode" : "Switch to dark mode";

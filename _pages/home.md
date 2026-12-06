@@ -1,7 +1,6 @@
 ---
-title: "Home"
+title: "Addison Howe"
 layout: homelay
-sitemap: false
 permalink: /
 ---
 

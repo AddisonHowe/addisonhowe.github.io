@@ -4,8 +4,7 @@
   <meta name="color-scheme" content="light dark">
 
   <title>{% if page.title and page.url != "/" %}{{ page.title | escape }} - {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
-  <meta name="description" content="{{ site.description }}">
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
+  {% seo title=false %}
   <link rel="icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}">
 
   <script>

@@ -49,7 +49,7 @@ address. Its README has the one-time Cloudflare setup.
 | `_config.yml` | Site settings, navbar pages (`nav_pages`), contact form settings, jekyll-scholar config |
 | `workers/contact/` | Contact form backend (Cloudflare Worker) |
 | `cv/cv.pdf` | CV linked from the sidebar |
-| `images/` | Profile photo and the cats gallery |
+| `images/` | Profile photo, research figures (`images/research/`), and the cats gallery |
 
 ## Styling
 

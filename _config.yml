@@ -24,6 +24,25 @@ description: >- # this means to ignore newlines until "baseurl:"
   applied mathematics from Northwestern University.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://addihowe.com" # the base hostname & protocol for your site, e.g. http://example.com
+lang: en_US
+
+# Link previews and search (jekyll-seo-tag): author, profiles, and the default preview image
+author:
+  name: Addison Howe
+  url: "https://addihowe.com"
+social:
+  name: Addison Howe
+  links:
+    - "https://github.com/AddisonHowe"
+    - "https://scholar.google.com/citations?user=uvWN1ssAAAAJ"
+    - "https://www.researchgate.net/profile/Addison-Howe"
+twitter:
+  card: summary
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /images/headshot.png
 
 # Google analytics ID
 google_analytics_4: G-G5S8V4DLC1
@@ -66,7 +85,7 @@ kramdown:
   parse_block_html: true # default for kramdown is false. This will enable using Markdown links
 
 
-plugins: ['jekyll/scholar']
+plugins: ['jekyll/scholar', 'jekyll-seo-tag', 'jekyll-sitemap']
 
 scholar:
 

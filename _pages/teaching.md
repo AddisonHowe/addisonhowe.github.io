@@ -1,7 +1,7 @@
 ---
 title: "Teaching"
+description: "Teaching experience of Addison Howe: Northwestern University, Humphreys University, and UC Berkeley."
 layout: gridlay
-sitemap: false
 permalink: /teaching/
 ---
 

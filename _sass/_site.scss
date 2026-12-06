@@ -254,6 +254,26 @@ h1 + h2,
   margin-top: 0.6rem;
 }
 
+// Research cards
+.research-figure {
+  background-color: #ffffff;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+}
+
+.research-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.authors {
+  color: var(--bs-secondary-color);
+  font-size: 0.9rem;
+  margin-top: -0.25rem;
+}
+
 // Content lists (teaching, about)
 .page-content ul {
   padding-left: 1.25rem;
