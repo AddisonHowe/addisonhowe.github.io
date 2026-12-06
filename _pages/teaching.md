@@ -5,7 +5,7 @@ sitemap: false
 permalink: /teaching/
 ---
 
-## Teaching
+# Teaching
 
 * Teaching Assistant, Northwestern University
     * Mathematics of Life: From Physics to data-driven modeling --- Spring, 2024

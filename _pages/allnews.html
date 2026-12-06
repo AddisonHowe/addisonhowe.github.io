@@ -1,0 +1,17 @@
+---
+title: "News"
+layout: textlay
+sitemap: false
+permalink: /allnews.html
+---
+
+<h1>News</h1>
+
+{% for article in site.data.news %}
+<div class="card">
+  <div class="card-body">
+    <div class="fw-semibold">{{ article.date }}</div>
+    {{ article.headline }}
+  </div>
+</div>
+{% endfor %}

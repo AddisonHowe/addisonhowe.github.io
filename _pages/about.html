@@ -1,0 +1,34 @@
+---
+title: "About"
+layout: gridlay
+sitemap: false
+permalink: /about/
+---
+
+<h1>About</h1>
+
+{% if site.data.awards %}
+<div class="card">
+  <div class="card-body">
+    <h2>Awards</h2>
+    <ul class="mb-0">
+      {% for award in site.data.awards %}
+      <li>{{ award.name | replace: "-","&#8211;" }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endif %}
+
+{% if site.data.affiliations %}
+<div class="card">
+  <div class="card-body">
+    <h2>Affiliations</h2>
+    <ul class="mb-0">
+      {% for affiliation in site.data.affiliations %}
+      <li>{{ affiliation.name | replace: "-","&#8211;" }}{% if affiliation.date %} ({{ affiliation.date | replace: "-","&#8211;present" }}){% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endif %}

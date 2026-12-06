@@ -1,31 +1,13 @@
-<br/>
-<section id="footer">
-<div class="container-footer">
-  <div class="panel-footer">
-	  <div class="row">
-			
-			<div class="col-sm-6">
-			    <h5>Addison Howe</h5>
-	        <p>{{ site.data.footer.affiliation }}</p>
-			</div>
+{% assign contact_key = site.contact.turnstile_site_key | default: "" %}
+<footer class="site-footer mt-auto py-4">
+  <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+    <div>&copy; {{ "now" | date: "%Y" }} {{ site.title | escape }}</div>
+    <div class="d-flex gap-3">
+      {% if contact_key != "" %}<a href="{{ '/contact/' | relative_url }}">Contact</a>{% endif %}
+      <a href="{{ '/aboutwebsite.html' | relative_url }}">About this site</a>
+    </div>
+  </div>
+</footer>
 
-			<div class="col-sm-6">
-			    <h5>Contact</h5>
-	        {% assign contact_key = site.contact.turnstile_site_key | default: "" %}
-	        <p>
-	          {% if contact_key != "" %}<a href="{{ site.baseurl }}/contact/"><i class="fas fa-envelope fa-1x" aria-hidden="true"></i> Send me a message</a><br/>{% endif %}
-	          {{ site.data.footer.contact }}
-	        </p>
-			</div>
-
-	  </div>
-
-    <p class="text-center">&copy; {{ "now" | date: "%Y" }} {{site.title | escape }}</p>
-
-	</div>
-</div>
-</section>
-
-<script src="{{ "/assets/javascript/bootstrap/jquery.min.js" | relative_url }}"></script>
-<script src="{{ "/assets/javascript/bootstrap/bootstrap.bundle.min.js" | relative_url }}"></script>
-
+<script src="{{ '/assets/vendor/bootstrap-5.3.9/bootstrap.bundle.min.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/theme.js' | relative_url }}"></script>

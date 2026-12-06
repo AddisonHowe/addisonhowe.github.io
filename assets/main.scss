@@ -1,9 +1,5 @@
 ---
-# Only the main Sass file needs front matter (the dashes are enough)
+# Front matter so Jekyll compiles this file; Bootstrap itself is in assets/vendor.
 ---
 
-// "bootstrap" is a complete compiled Bootswatch theme (see switch_theme.sh),
-// so the Bootstrap source in _sass/bootstrap/ must not be imported as well.
-@import "bootstrap-4-jekyll/bootstrap-4-jekyll";
-@import "bootstrap";
-@import "SHB_css";
+@use "site";

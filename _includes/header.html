@@ -1,25 +1,30 @@
-<nav class="navbar sticky-top navbar-expand-md navbar-dark bg-dark">
-    <a class="navbar-brand" href="{{ site.url }}{{ site.baseurl }}/">
-     <img src="{{ site.url }}{{ site.baseurl }}/favicon.ico" width="30" height="30" style="margin-right:5px" class="d-inline-block align-top" alt="">
-      {{ site.title | escape }}
-    </a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarColor02" aria-controls="navbarColor02" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-    </button>
+{% assign contact_key = site.contact.turnstile_site_key | default: "" %}
+<nav class="navbar navbar-expand-md sticky-top site-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
 
-    <div class="collapse navbar-collapse" id="navbarColor02">
-        <ul class="navbar-nav mr-auto">
-          <li class="nav-item">
-              <a class="nav-link" href="{{ site.url }}{{ site.baseurl }}/">Home</a>
-          </li>
-          {% assign contact_key = site.contact.turnstile_site_key | default: "" %}
-          {% for nav in site.nav_pages %}
-           {% if nav.name == "contact" and contact_key == "" %}{% continue %}{% endif %}
-           <li class="nav-item">
-            <a class="nav-link" href="{{ site.url }}{{ site.baseurl }}/{{ nav.name }}/">{{ nav.name | capitalize }}</a>
-           </li>
-          {% endfor %}
-        </ul>
+    <div class="d-flex align-items-center order-md-last ms-auto ms-md-2">
+      <button id="theme-toggle" class="theme-toggle d-inline-flex align-items-center justify-content-center" type="button" aria-label="Toggle dark mode">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+      </button>
+      <button class="navbar-toggler border-0 ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="site-nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+        </li>
+        {% for nav in site.nav_pages %}
+          {% if nav.name == "contact" and contact_key == "" %}{% continue %}{% endif %}
+          {% capture nav_url %}/{{ nav.name }}/{% endcapture %}
+        <li class="nav-item">
+          <a class="nav-link{% if page.url == nav_url %} active{% endif %}" href="{{ nav_url | relative_url }}"{% if page.url == nav_url %} aria-current="page"{% endif %}>{{ nav.name | capitalize }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
   </div>
 </nav>
-

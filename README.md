@@ -42,9 +42,10 @@ address. Its README has the one-time Cloudflare setup.
 | --- | --- |
 | `_data/me.yml` | Name, photo, profile links (sidebar) |
 | `_data/education.yml`, `awards.yml`, `affiliations.yml`, `news.yml` | Lists rendered on the home and about pages |
-| `_data/footer.yml` | Footer text |
 | `_pages/` | One Markdown file per page |
-| `_includes/` | Shared HTML: `head`, `header` (navbar), `sidebar`, `footer`, `analytics` |
+| `_includes/` | Shared HTML: `head`, `header` (navbar), `sidebar` (home profile card), `footer`, `analytics` |
+| `_sass/_site.scss` | Site theme: colors for light and dark mode, typography, components |
+| `assets/vendor/` | Bootstrap 5 CSS/JS (served from the site, not a CDN) |
 | `_config.yml` | Site settings, navbar pages (`nav_pages`), contact form settings, jekyll-scholar config |
 | `workers/contact/` | Contact form backend (Cloudflare Worker) |
 | `cv/cv.pdf` | CV linked from the sidebar |
@@ -52,6 +53,11 @@ address. Its README has the one-time Cloudflare setup.
 
 ## Styling
 
-`_sass/bootstrap.scss` is a compiled [Bootswatch](https://bootswatch.com/4/) theme (currently
-Darkly). Swap themes with `./switch_theme.sh <theme-name>`. Site-specific overrides go in
-`_sass/SHB_css.scss`.
+[Bootstrap 5.3](https://getbootstrap.com/docs/5.3/) with the site theme in
+`_sass/_site.scss`. Colors are CSS variables defined for both `data-bs-theme="light"` and
+`"dark"`; the visitor's system setting picks the initial mode and the navbar button overrides
+it (remembered in `localStorage`, see `assets/js/theme.js`).
+
+To update Bootstrap, put the new release's `bootstrap.min.css` and `bootstrap.bundle.min.js`
+in a new `assets/vendor/bootstrap-<version>/` folder and update the paths in
+`_includes/head.html` and `_includes/footer.html`.

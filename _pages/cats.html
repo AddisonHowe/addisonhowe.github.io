@@ -1,0 +1,18 @@
+---
+title: "Cats"
+layout: gridlay
+excerpt: "Meet Cicero and Figaro."
+sitemap: false
+permalink: /cats/
+---
+
+<h1>Meet Cicero and Figaro</h1>
+
+{% assign cats = site.static_files | where_exp: "f", "f.path contains 'images/cats'" %}
+<div class="gallery">
+{% for image in cats %}
+  <a href="{{ image.path | relative_url }}">
+    <img src="{{ image.path | relative_url }}" alt="Cat photo {{ forloop.index }} of {{ cats.size }}" loading="lazy">
+  </a>
+{% endfor %}
+</div>

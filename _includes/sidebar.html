@@ -1,52 +1,42 @@
 {% assign me = site.data.me %}
 {% assign maxedu = 4 %}
 {% assign maxnews = 3 %}
+{% assign contact_key = site.contact.turnstile_site_key | default: "" %}
 
-<div>
-<div class="jumbotron">
-  <div class="text-center">
-  <a href="{{site.url}}{{site.baseurl}}/about/"><img src="{{site.url}}{{site.baseurl}}/images/{{me.photo}}" alt="Photo of {{ me.name }}" width="60%" style="margin-bottom:5px;"/></a>
-  <h4>{{ me.name }}</h4>
-  <div style="margin-bottom:5px">
-    {% if me.github %} <a href="{{ me.github }}" target="_blank" aria-label="GitHub"><i class="fab fa-github-square fa-3x" aria-hidden="true"></i></a> {% endif %}
-    {% if me.scholar %} <a href="{{ me.scholar }}" target="_blank" aria-label="Google Scholar"><i class="ai ai-google-scholar-square ai-3x" aria-hidden="true"></i></a> {% endif %}
-    {% if me.researchgate %} <a href="{{ me.researchgate }}" target="_blank" aria-label="ResearchGate"><i class="ai ai-researchgate-square ai-3x" aria-hidden="true"></i></a> {% endif %}
-    {% if me.cv %} <a href="{{ site.url }}{{ site.baseurl }}/{{ me.cv }}" target="_blank" aria-label="CV (PDF)"><i class="ai ai-cv-square ai-3x" aria-hidden="true"></i></a> {% endif %}
-    {% assign contact_key = site.contact.turnstile_site_key | default: "" %}
-    {% if contact_key != "" %}<a href="{{ site.url }}{{ site.baseurl }}/contact/" aria-label="Contact me"><i class="fas fa-envelope-square fa-3x" aria-hidden="true"></i></a> {% endif %}
-  </div>
-  </div>
+<div class="card profile-card text-center">
+  <div class="card-body">
+    <a href="{{ '/about/' | relative_url }}"><img src="{{ '/images/' | append: me.photo | relative_url }}" alt="Photo of {{ me.name }}" class="profile-photo mb-3"></a>
+    <h2 class="h5 mb-1">{{ me.name }}</h2>
+    {% if me.title %}<p class="profile-title mb-3">{{ me.title }}</p>{% endif %}
 
-  <ul style="overflow: hidden">
-  {% for edu in site.data.education limit: maxedu %}
-    <li> ({{ edu.date | replace: "-","&#8211;"}}) {{ edu.title }}<br>{{ edu.location }}</li>
-  {% endfor %}
-  </ul>
+    <div class="icon-links mb-3">
+      {% if me.github %}<a href="{{ me.github }}" target="_blank" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>{% endif %}
+      {% if me.scholar %}<a href="{{ me.scholar }}" target="_blank" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>{% endif %}
+      {% if me.researchgate %}<a href="{{ me.researchgate }}" target="_blank" aria-label="ResearchGate" title="ResearchGate"><i class="ai ai-researchgate" aria-hidden="true"></i></a>{% endif %}
+      {% if me.cv %}<a href="{{ '/' | append: me.cv | relative_url }}" target="_blank" aria-label="CV (PDF)" title="CV (PDF)"><i class="ai ai-cv" aria-hidden="true"></i></a>{% endif %}
+      {% if contact_key != "" %}<a href="{{ '/contact/' | relative_url }}" aria-label="Contact me" title="Contact me"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>{% endif %}
+      {% if me.chess %}<a href="{{ me.chess }}" target="_blank" aria-label="chess.com profile" title="chess.com"><i class="fa-solid fa-chess-pawn" aria-hidden="true"></i></a>{% endif %}
+    </div>
 
-</div>
-</div>
-
-{% if me.chess %}
-<div class="jumbotron">
-  <h4>Miscellaneous</h4>
-  <div class="text-center">
-  <div style="margin-bottom:5px">
-    <a href="{{ me.chess }}" target="_blank" aria-label="chess.com profile"><i class="fas fa-chess-pawn fa-3x" aria-hidden="true"></i></a>
-    <br>
-  Find me on chess.com
-  </div>
+    <ul class="education list-unstyled text-start border-top pt-3 mb-0">
+      {% for edu in site.data.education limit: maxedu %}
+      <li>
+        <div class="fw-semibold">{{ edu.title }}</div>
+        <div class="text-body-secondary">{{ edu.location }}, {{ edu.date | replace: "-", "&#8211;" }}</div>
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </div>
-{% endif %}
 
 {% if site.data.news.size > 0 %}
-<div class="jumbotron">
-  <h4>News</h4>
-  {% for article in site.data.news limit: maxnews %}
-    <b>{{ article.date }}</b>
-    <p>{{ article.headline }}</p>
-  {% endfor %}
-  <h5><a href="{{ site.url }}{{ site.baseurl }}/allnews.html">... see all News</a></h5>
+<div class="card">
+  <div class="card-body">
+    <h2 class="card-title">News</h2>
+    {% for article in site.data.news limit: maxnews %}
+    <p class="mb-2"><span class="fw-semibold">{{ article.date }}</span><br>{{ article.headline }}</p>
+    {% endfor %}
+    <a href="{{ '/allnews.html' | relative_url }}">All news</a>
+  </div>
 </div>
 {% endif %}
-
