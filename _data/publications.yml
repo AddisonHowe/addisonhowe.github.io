@@ -1,21 +1,30 @@
-# Listed on the Research page, in this order. Author names matching "A. Howe" are bolded.
+# Research page list, shown in this order. Author names matching "A. Howe" are bolded.
+# image: thumbnail (about 320px wide); without one, an icon tile is shown instead (icon: Font Awesome name).
 - title: "The ecological context of enzymatic variation"
   authors: ["J. A. Landsittel", "A. Howe", "S. Kuehn", "K. K. Lee", "M. Mani"]
   venue: "bioRxiv (preprint)"
   year: 2026
-  url: "https://doi.org/10.64898/2026.09.09.750510"
-  link: "DOI"
+  image: /images/research/narg-sector.webp
+  image_alt: "Structure of the nitrate reductase NarG rendered in PyMOL, with one sector highlighted in orange."
+  description: "Connects the sequence variation of an enzyme across an ecosystem to its activity, using nitrate reduction by NarG in soil as a model system."
+  links:
+    - { label: "Preprint", url: "https://doi.org/10.64898/2026.09.09.750510", icon: "fa-solid fa-file-lines", primary: true }
 
 - title: "Learning interpretable models of biological variability across development and ecology"
   authors: ["A. Howe"]
   venue: "PhD dissertation, Northwestern University"
   year: 2026
-  url: "https://www.proquest.com/docview/3350156840"
-  link: "ProQuest"
+  icon: "fa-solid fa-graduation-cap"
+  links:
+    - { label: "ProQuest", url: "https://www.proquest.com/docview/3350156840", icon: "fa-solid fa-book", primary: true }
 
 - title: "Learning geometric models for developmental dynamics"
   authors: ["A. Howe", "M. Mani"]
   venue: "Physical Review X 15, 031070"
   year: 2025
-  url: "https://doi.org/10.1103/8vpj-bj7d"
-  link: "DOI"
+  image: /images/research/prx-landscape.webp
+  image_alt: "A learned landscape: a 3D potential surface over x and y, with contour lines and three colored cell states below."
+  description: "A modeling framework rooted in dynamical systems theory that uses machine learning techniques to infer Waddington-like landscape models of cellular differentiation."
+  links:
+    - { label: "Paper", url: "https://doi.org/10.1103/8vpj-bj7d", icon: "fa-solid fa-file-lines", primary: true }
+    - { label: "Code", url: "https://github.com/AddisonHowe/dynamical-landscape-inference", icon: "fa-brands fa-github" }

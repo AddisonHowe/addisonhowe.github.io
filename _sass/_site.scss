@@ -254,42 +254,81 @@ h1 + h2,
   margin-top: 0.6rem;
 }
 
-// Research cards
-.research-figure {
-  background-color: #ffffff;
-  border: 1px solid var(--bs-border-color);
-  border-radius: 0.75rem;
-  padding: 0.5rem;
-}
-
-.research-figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.authors {
-  color: var(--bs-secondary-color);
-  font-size: 0.9rem;
-  margin-top: -0.25rem;
-}
-
+// Publications (research page): small figure on the left, details on the right
 .page-content ul.publications {
   padding-left: 0;
 }
 
-.publications li + li {
-  margin-top: 1.1rem;
-  padding-top: 1.1rem;
+.page-content .publications li.pub {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 0;
+}
+
+.publications .pub + .pub {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--bs-border-color);
+}
+
+.pub-thumb {
+  flex: 0 0 132px;
+}
+
+.pub-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  border: 1px solid var(--bs-border-color);
+}
+
+[data-bs-theme="dark"] .pub-thumb img {
+  filter: brightness(0.92);
+}
+
+.pub-thumb-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.5rem;
+  border: 1px solid var(--bs-border-color);
+  background-color: var(--site-icon-bg);
+  color: var(--bs-secondary-color);
+  font-size: 1.75rem;
+}
+
+.pub-body {
+  flex: 1;
+  min-width: 0;
 }
 
 .pub-title {
   font-weight: 600;
+  margin-bottom: 0.2rem;
 }
 
+.pub-authors,
 .pub-venue {
+  color: var(--bs-secondary-color);
   font-size: 0.9rem;
+}
+
+.pub-desc {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 575.98px) {
+  .page-content .publications li.pub {
+    gap: 0.9rem;
+  }
+
+  .pub-thumb {
+    flex-basis: 88px;
+  }
 }
 
 // Content lists (teaching, about)
