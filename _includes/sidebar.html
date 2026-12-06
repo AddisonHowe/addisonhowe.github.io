@@ -6,8 +6,6 @@
 <div class="card profile-card text-center">
   <div class="card-body">
     <a href="{{ '/about/' | relative_url }}"><img src="{{ '/images/' | append: me.photo | relative_url }}" alt="Photo of {{ me.name }}" class="profile-photo mb-3"></a>
-    <h2 class="h5 mb-1">{{ me.name }}</h2>
-    {% if me.title %}<p class="profile-title mb-3">{{ me.title }}</p>{% endif %}
 
     <div class="icon-links mb-3">
       {% if me.github %}<a href="{{ me.github }}" target="_blank" aria-label="GitHub" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>{% endif %}
@@ -19,6 +17,12 @@
     </div>
 
     <ul class="education list-unstyled text-start border-top pt-3 mb-0">
+      {% if me.role %}
+      <li>
+        <div class="fw-semibold">{{ me.role }}</div>
+        <div class="text-body-secondary">{{ me.organization }}</div>
+      </li>
+      {% endif %}
       {% for edu in site.data.education limit: maxedu %}
       <li>
         <div class="fw-semibold">{{ edu.title }}</div>

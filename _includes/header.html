@@ -1,9 +1,7 @@
 {% assign contact_key = site.contact.turnstile_site_key | default: "" %}
 <nav class="navbar navbar-expand-md sticky-top site-navbar">
   <div class="container">
-    <a class="navbar-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-
-    <div class="d-flex align-items-center order-md-last ms-auto ms-md-2">
+    <div class="d-flex align-items-center order-md-last ms-auto">
       <button id="theme-toggle" class="theme-toggle d-inline-flex align-items-center justify-content-center" type="button" aria-label="Toggle dark mode">
         <i class="fa-solid fa-moon" aria-hidden="true"></i>
       </button>
@@ -13,7 +11,7 @@
     </div>
 
     <div class="collapse navbar-collapse" id="site-nav">
-      <ul class="navbar-nav ms-auto">
+      <ul class="navbar-nav me-auto">
         <li class="nav-item">
           <a class="nav-link{% if page.url == '/' %} active{% endif %}" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
         </li>
