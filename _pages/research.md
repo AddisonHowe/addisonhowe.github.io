@@ -5,43 +5,17 @@ sitemap: false
 permalink: /research/
 ---
 
-<style>
-img{
-  border-radius: 10px;
-}
-.col-md-3 {
-  margin-top:10px;
-  margin-bottom:10px;
-  padding:0px;
-  display:block;
-  overflow:hidden;
-  text-align:center;
-  display: table-cell;
-  background: white;
-  border-radius: 20px;
-  height: auto;
-}
-iframe {
-  margin:0;
-  padding:0;
-  width: 175px;
-  display: inline;
-  vertical-align: middle;
-}
-</style>
-
 ## Research
 
 <div class="jumbotron">
-<div class="row align-items-end">
-<div class="col-md-9 col-sm-12">
 <h4>Learning geometric models for developmental dynamics</h4>
-My current research applies tools of machine learning in order to construct low-dimensional models of cellular differentiation dynamics. [Published paper](https://journals.aps.org/prx/abstract/10.1103/8vpj-bj7d) in PRX. Code available on [Github](https://github.com/AddisonHowe/dynamical-landscape-inference).
-</div>
-<!-- <div class="col-md-3 col-sm-12" >
-  <iframe src="https://addihowe.com/placeholder" height="192px" frameborder="0" allow="autoplay"></iframe>
-</div> -->
-</div>
+My PhD research with <a href="https://www.madhavmani.com/" target="_blank">Madhav Mani</a> at Northwestern University: a modeling framework rooted in dynamical systems theory that uses machine learning techniques to infer Waddington-like landscape models of cellular differentiation.
+
+<a href="https://journals.aps.org/prx/abstract/10.1103/8vpj-bj7d" target="_blank" class="btn btn-primary btn-sm">Paper (PRX, 2025)</a>
+<a href="https://github.com/AddisonHowe/dynamical-landscape-inference" target="_blank" class="btn btn-secondary btn-sm">Code</a>
 </div>
 
- 
+<div class="jumbotron">
+<h4>Bridging metagenomics and metabolic dynamics in soil</h4>
+An exploration of the relationship between metagenomic variation and metabolic dynamics.
+</div>
