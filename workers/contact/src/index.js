@@ -42,7 +42,8 @@ export async function handleContact(request, env, fetchImpl = fetch) {
 
   const name = field(form, "name").replace(CONTROL_CHARS, " ").trim();
   const email = field(form, "email").trim();
-  const message = field(form, "message").trim();
+  // Form submissions encode line breaks as CRLF; normalize before measuring and sending.
+  const message = field(form, "message").replace(/\r\n?/g, "\n").trim();
   const valid =
     name.length > 0 &&
     name.length <= LIMITS.name &&

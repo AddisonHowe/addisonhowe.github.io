@@ -121,6 +121,13 @@ for (const [label, overrides] of [
   });
 }
 
+test("CRLF line breaks in the message are normalized and not double-counted", async () => {
+  const { response, sent } = await run({ ...VALID, message: "a\r\nb\rc" + "\r\n".repeat(2600) + "d" });
+  assert.equal(response.status, 200);
+  assert.ok(!sent[0].text.includes("\r"));
+  assert.ok(sent[0].text.startsWith("a\nb\nc"));
+});
+
 test("control characters in the name are stripped", async () => {
   const { response, sent } = await run({ ...VALID, name: "Eve\r\nBcc: victim@example.com" });
   assert.equal(response.status, 200);
