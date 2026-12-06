@@ -26,7 +26,10 @@ permalink: /about/
     <h2>Affiliations</h2>
     <ul class="mb-0">
       {% for affiliation in site.data.affiliations %}
-      <li>{{ affiliation.name | replace: "-","&#8211;" }}{% if affiliation.date %} ({{ affiliation.date | replace: "-","&#8211;present" }}){% endif %}</li>
+      {% capture span %}{{ affiliation.date }}{% endcapture %}
+      {% assign last = span | slice: -1 %}
+      {% if last == "-" %}{% assign span = span | append: "present" %}{% endif %}
+      <li>{{ affiliation.name | replace: "-","&#8211;" }}{% if affiliation.date %} ({{ span | replace: "-","&#8211;" }}){% endif %}</li>
       {% endfor %}
     </ul>
   </div>
