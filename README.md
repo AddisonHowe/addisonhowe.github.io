@@ -1,7 +1,7 @@
 # addisonhowe.github.io
 
-Source for my personal website, [addihowe.com](https://addihowe.com). Built with Jekyll and
-[jekyll-scholar](https://github.com/inukshuk/jekyll-scholar), adapted from
+Source for my personal website, [addihowe.com](https://addihowe.com). Built with Jekyll,
+adapted from
 [sbryngelson/academic-website-template](https://github.com/sbryngelson/academic-website-template).
 
 ## Local development
@@ -46,7 +46,8 @@ address. Its README has the one-time Cloudflare setup.
 | `_includes/` | Shared HTML: `head`, `header` (navbar), `sidebar` (home profile card), `footer`, `analytics` |
 | `_sass/_site.scss` | Site theme: colors for light and dark mode, typography, components |
 | `assets/vendor/` | Bootstrap 5 CSS/JS (served from the site, not a CDN) |
-| `_config.yml` | Site settings, navbar pages (`nav_pages`), contact form settings, jekyll-scholar config |
+| `_config.yml` | Site settings, navbar pages (`nav_pages`), contact form settings, link-preview settings |
+| `_data/publications.yml` | Publications on the Research page (title, authors, venue, thumbnail, links) |
 | `workers/contact/` | Contact form backend (Cloudflare Worker) |
 | `cv/ahowe-cv-public.pdf` | Public CV (no contact details) linked from the sidebar; built in the separate CV project |
 | `images/` | Profile photo, research figures (`images/research/`), and the cats gallery |
