@@ -48,9 +48,8 @@ State before the session: `git checkout 86aa556`
 ## Open items / not done
 
 - **CV PDF** still shows the gmail address and "PhD Candidate" (deferred by the user).
-- **Upgrades** (Ruby 3.1 is EOL; Jekyll 4.3 → 4.4) and a **visual refresh** (Bootstrap 4 →
-  5, drop jQuery) are next. `_sass/bootstrap/` (Bootstrap 4 source) is unused since
-  `44a30fc` and can go with the refresh.
+- ~~**Upgrades** and a **visual refresh** are next.~~ Done later the same day; see
+  [2026-12-05_ruby-upgrade-and-visual-refresh.md](2026-12-05_ruby-upgrade-and-visual-refresh.md).
 - **Not started:** Publications page from `ref.bib` (jekyll-scholar is configured but
   `ref.bib` is empty and the `shb` citation style file is missing), SEO/link-preview tags
   and sitemap, a research figure, a notes/blog section, an interactive landscape demo.
