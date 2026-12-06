@@ -32,7 +32,7 @@ google_analytics_4: G-G5S8V4DLC1
 # stay hidden until turnstile_site_key is set.
 contact:
   endpoint: /api/contact
-  turnstile_site_key: ""
+  turnstile_site_key: "0x4AAAAAAGh0VPoDSWrfouip"
 
 # Pages shown in navbar
 nav_pages:
