@@ -1,10 +1,9 @@
-source 'https://rubygems.org'
+source "https://rubygems.org"
 
-gem "jekyll", "4.3.1"
-gem "sassc", ">2.0.1"
+gem "jekyll", "~> 4.4"
 gem "kramdown-parser-gfm"
-gem 'jekyll-scholar'
+gem "jekyll-scholar"
 
 group :test do
-  gem "html-proofer", "~> 4.4"
+  gem "html-proofer", "~> 5.0"
 end

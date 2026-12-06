@@ -6,7 +6,8 @@ Source for my personal website, [addihowe.com](https://addihowe.com). Built with
 
 ## Local development
 
-Requires Ruby and Bundler.
+Requires the Ruby version in `.ruby-version` (install with `ruby-install ruby 3.4`;
+chruby switches to it automatically in this directory) and Bundler.
 
 ```sh
 bundle install
