@@ -67,7 +67,7 @@ new Ruby, open a new terminal and check `ruby -v` in the repo.
 
 ## Open items
 
-- **CV PDF** still shows the gmail address and "PhD Candidate" (deferred).
+- ~~**CV PDF** still shows the gmail address and "PhD Candidate".~~ Closed 2026-12-06: the CV project (commit `e0afca4`) now builds separate public and private PDFs; the public one, with no email or phone, is published as `cv/ahowe-cv-public.pdf` (old `cv/cv.pdf` removed).
 - **`_layouts/bibtemplate.html`** still uses Bootstrap 4 button classes; redo it with the
   Publications page.
 - **Not started:** Publications page from `ref.bib` (`shb` citation style file missing),

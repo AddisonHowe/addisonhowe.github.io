@@ -48,7 +48,7 @@ address. Its README has the one-time Cloudflare setup.
 | `assets/vendor/` | Bootstrap 5 CSS/JS (served from the site, not a CDN) |
 | `_config.yml` | Site settings, navbar pages (`nav_pages`), contact form settings, jekyll-scholar config |
 | `workers/contact/` | Contact form backend (Cloudflare Worker) |
-| `cv/cv.pdf` | CV linked from the sidebar |
+| `cv/ahowe-cv-public.pdf` | Public CV (no contact details) linked from the sidebar; built in the separate CV project |
 | `images/` | Profile photo, research figures (`images/research/`), and the cats gallery |
 
 ## Styling

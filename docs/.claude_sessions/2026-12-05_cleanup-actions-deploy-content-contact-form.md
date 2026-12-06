@@ -47,7 +47,7 @@ State before the session: `git checkout 86aa556`
 
 ## Open items / not done
 
-- **CV PDF** still shows the gmail address and "PhD Candidate" (deferred by the user).
+- ~~**CV PDF** still shows the gmail address and "PhD Candidate".~~ Closed 2026-12-06: the CV project (commit `e0afca4`) now builds separate public and private PDFs; the public one, with no email or phone, is published as `cv/ahowe-cv-public.pdf` (old `cv/cv.pdf` removed).
 - ~~**Upgrades** and a **visual refresh** are next.~~ Done later the same day; see
   [2026-12-05_ruby-upgrade-and-visual-refresh.md](2026-12-05_ruby-upgrade-and-visual-refresh.md).
 - **Not started:** Publications page from `ref.bib` (jekyll-scholar is configured but
