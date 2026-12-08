@@ -47,8 +47,8 @@ State before this session: `git checkout 68fb588`
 
 ## Open items
 
-- **Link-preview image:** a purpose-made 1200×630 card was proposed; the headshot is used
-  until then.
+- ~~**Link-preview image.**~~ Done 2026-12-07: `images/og-card.png` (landscape version), source in
+  `docs/og-card/`; previews use the large-image card.
 - **Dissertation thumbnail:** uses a graduation-cap tile; swap in a figure if one is chosen.
 - **Not started:** notes/blog section with math rendering, interactive landscape demo.
 - **Scheduled link check:** GitHub disables scheduled workflows after 60 days without repo

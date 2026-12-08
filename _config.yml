@@ -37,12 +37,16 @@ social:
     - "https://scholar.google.com/citations?user=uvWN1ssAAAAJ"
     - "https://www.researchgate.net/profile/Addison-Howe"
 twitter:
-  card: summary
+  card: summary_large_image
 defaults:
   - scope:
       path: ""
     values:
-      image: /images/headshot.png
+      image:
+        path: /images/og-card.png   # regenerate from docs/og-card/card.html
+        width: 1200
+        height: 630
+        alt: "Addison Howe, Computational Scientist at Natural Machine, PhD in Applied Mathematics from Northwestern University"
 
 # Google analytics ID
 google_analytics_4: G-G5S8V4DLC1
